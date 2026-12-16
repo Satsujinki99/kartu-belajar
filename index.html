@@ -3,31 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kartu Belajar – Pancasila, B. Indonesia, B. Inggris</title>
+<meta name="color-scheme" content="light dark">
+<title>Kartu Belajar EAS | Pancasila, Bahasa Indonesia, Bahasa Inggris</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Kartu Belajar</h1>
-  <nav id="tabs">
-    <button data-sub="pancasila" class="active">Pancasila</button>
-    <button data-sub="indo">B. Indonesia</button>
-    <button data-sub="eng">B. Inggris</button>
+<a class="skip" href="#kartu">Lewati ke kartu soal</a>
+<header class="top">
+  <div class="brand">
+    <h1>Kartu Belajar</h1>
+    <p>Persiapan EAS</p>
+  </div>
+  <nav aria-label="Mata kuliah" id="tabs">
+    <button type="button" data-sub="pancasila" aria-current="page">Pancasila</button>
+    <button type="button" data-sub="indo">B. Indonesia</button>
+    <button type="button" data-sub="eng">B. Inggris</button>
   </nav>
-  <div id="stats"></div>
+  <p id="stats" class="stats" aria-live="polite"></p>
 </header>
-<main>
-  <section id="toolbar"></section>
-  <section id="navchips"></section>
-  <section id="card"></section>
-  <section id="controls">
-    <button id="prev">← Sebelumnya</button>
-    <button id="next">Berikutnya →</button>
-  </section>
-</main>
-<footer>
-  <span id="legend"></span>
-  <button id="reset">Reset progres tab ini</button>
+
+<div class="layout">
+  <aside class="side" aria-label="Filter dan daftar soal">
+    <div id="filters" class="filters"></div>
+    <p id="legend" class="legend"></p>
+    <ol id="grid" class="grid" aria-label="Daftar nomor soal"></ol>
+  </aside>
+
+  <main id="kartu" tabindex="-1">
+    <div id="passage"></div>
+    <article id="card" class="card"></article>
+    <div class="pager">
+      <button type="button" id="prev">Sebelumnya</button>
+      <button type="button" id="next">Berikutnya</button>
+    </div>
+  </main>
+</div>
+
+<footer class="bar">
+  <div class="player">
+    <label for="bgm">Soundtrack: Ogryzek, GLORY</label>
+    <audio id="bgm" controls loop preload="none" src="audio/glory.mp3"></audio>
+  </div>
+  <button type="button" id="reset" class="quiet">Reset progres tab ini</button>
 </footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
