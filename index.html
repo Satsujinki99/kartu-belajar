@@ -40,13 +40,16 @@
 </div>
 
 <footer class="bar">
-  <div class="player">
-    <label for="bgm">Soundtrack: Ogryzek, GLORY</label>
-    <audio id="bgm" controls loop preload="none" src="audio/glory.mp3"></audio>
+  <div class="player" role="group" aria-label="Pemutar soundtrack">
+    <button type="button" id="tprev" class="mini" aria-label="Lagu sebelumnya">&#9664;&#9664;</button>
+    <div class="now"><span id="np-count"></span><span id="np-title" aria-live="polite"></span></div>
+    <audio id="bgm" controls preload="none" aria-label="Soundtrack"></audio>
+    <button type="button" id="tnext" class="mini" aria-label="Lagu berikutnya">&#9654;&#9654;</button>
   </div>
   <button type="button" id="reset" class="quiet">Reset progres tab ini</button>
 </footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="player.js"></script>
 </body>
 </html>
