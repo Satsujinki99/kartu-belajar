@@ -109,3 +109,10 @@ legend{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-pat
 @media (forced-colors:active){.card,.opt,.note,.tag{border:1px solid CanvasText}.opt[data-v]{border-width:3px}}
 
 @media (max-width:55.99rem){.bar{position:static}body{padding-block-end:0}.top{position:static}}
+
+.spinner{inline-size:3.5rem;block-size:3.5rem;object-fit:contain;animation:spin 3s linear infinite;flex:none}
+.spinner[hidden]{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+body{padding-block-end:6.5rem}
+@media (max-width:55.99rem){body{padding-block-end:0}}
